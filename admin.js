@@ -16,9 +16,36 @@ const schemas={
 };
 function show(view){currentView=view;$('dashboardView').hidden=view!=='dashboard';$('managerView').hidden=true;$('editorView').hidden=true;$('viewTitle').textContent=view==='dashboard'?'Dashboard':schemas[view]?.title||'Dashboard';document.querySelectorAll('.admin-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='dashboard')loadStats();else openManager(view)}
 function err(message){$('loginError').textContent=message}
-async function checkSession(){if(!configured){$('loginView').hidden=false;err('Setup required: add your Supabase URL and anon key to config.js, then reload.');return}const {data:{session}}=await db.auth.getSession();if(session){const {data:admin}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();if(admin){enterApp(session.user.email);return}await db.auth.signOut();err('This account is not authorised as a website administrator.')} }
+function showLogin(message=''){ $('adminApp').hidden=true; $('loginView').hidden=false; if(message) err(message); }
+async function isAuthorisedAdmin(){
+  // Ask the SECURITY DEFINER function; never trust a browser-side role flag.
+  const {data,error}=await db.rpc('is_sae_cas_admin');
+  if(error) return {ok:false,error};
+  return {ok:data===true,error:null};
+}
+async function checkSession(){
+  showLogin();
+  if(!configured){err('Setup required: add your SAE CAS Supabase URL and publishable key to config.js, then reload.');return;}
+  const {data,error}=await db.auth.getSession();
+  if(error){showLogin('Could not verify your session. Please sign in again.');return;}
+  const session=data?.session;
+  if(!session){showLogin();return;}
+  const access=await isAuthorisedAdmin();
+  if(access.ok){enterApp(session.user.email);return;}
+  await db.auth.signOut();
+  showLogin(access.error?'Could not verify administrator permissions. Please try again.':'This account is not authorised as a website administrator.');
+}
 function enterApp(email){$('loginView').hidden=true;$('adminApp').hidden=false;$('adminEmail').textContent=email||'Administrator';show('dashboard')}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!configured){err('Add your Supabase project credentials to config.js first.');return}err('');const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){err(error.message);return}const {data:admin,error:adminError}=await db.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();if(adminError||!admin){await db.auth.signOut();err('This account does not have administrator access.');return}enterApp(data.user.email)});
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!configured){err('Add your SAE CAS project credentials to config.js first.');return;}
+  err('');
+  const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+  if(error){err('Sign-in failed. Check your email and password.');return;}
+  const access=await isAuthorisedAdmin();
+  if(!access.ok){await db.auth.signOut();showLogin(access.error?'Administrator verification failed. Check the database setup.':'This account does not have administrator access.');return;}
+  enterApp(data.user.email);
+});
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();location.reload()});
 $('adminNav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)});
 document.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.quick)));
