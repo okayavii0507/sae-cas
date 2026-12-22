@@ -22,7 +22,7 @@ A responsive public-facing club website plus a Supabase-backed administrator con
 Open `/admin.html` and sign in with the authorised admin account. The console manages notices, events, projects, team roster, partners, domains, website copy, settings and the 35-track playlist. It also supports direct photo/logo/audio uploads into the public `sae-cas-media` Supabase Storage bucket. Only records marked Published/Visible are intended for public display.
 
 ## Music
-The 35-track playlist is sequential and visitors are not offered track selection or skip controls. They can stop playback and explicitly press Play again. In Admin > Music playlist, enter each real track title, artist, album and album cover URL (or upload cover art); the audio filename is never displayed as track metadata. For an existing database, run `music-metadata-migration.sql` once. Upload only music the club has permission to use. The site attempts to start the soundtrack immediately on page load. Browser autoplay restrictions may still require an initial visitor interaction. The Now Playing card appears for 10 seconds per track and includes a Stop Music control.
+The 35-track playlist is sequential and visitors are not offered track selection or skip controls. They can stop playback and explicitly press Play again. In Admin > Music playlist, upload MP3/M4A files; title, artist, album and embedded cover art are extracted automatically. The administrator controls playlist order and which tracks remain enabled. For an existing database, run `music-metadata-migration.sql` once. Upload only music the club has permission to use. The site attempts to start the soundtrack immediately on page load. Browser autoplay restrictions may still require an initial visitor interaction. The Now Playing card appears for 10 seconds per track and includes a Stop Music control.
 
 ## Important integration note
 The admin console writes content to Supabase. The public page reads published notices, events, projects, team members, partners and domains from Supabase. Hero/about/contact copy is editable under Website content; global contact/social settings are editable under Settings & links. Starter copy remains as a fallback until corresponding records are added.
@@ -40,3 +40,13 @@ Upload MP3 or M4A files from Admin → Music playlist. The browser reads title, 
 - On song upload, the admin browser looks up a short song/artist reference using the Wikipedia search and summary endpoints and stores the extracts and source URLs with the track. The public Now Playing card stays visible for the duration of playback and includes a Read more link to a dedicated song page.
 - Run `music-v13-migration.sql` once in the existing SAE CAS Supabase project before deploying this version.
 - Music research uses public Wikipedia pages; if no reliable match is found, the fact fields remain blank rather than inventing details.
+
+
+## Final admin features (v15)
+- Admin > Site controls: upload and preview a desktop-only homepage hero background. The public mobile layout keeps its mobile design.
+- Admin > Team roster: upload a member portrait, adjust zoom and horizontal/vertical crop, preview the card, then save. Member name, role, branch/year, bio and LinkedIn are shown on the public Team section.
+- Admin > Notices: optionally attach a PDF. Public visitors open it in an on-page viewer; the site does not display a download link or download button. Browser-level saving cannot be completely prevented for a publicly viewable document.
+- Run `website-final-features-migration.sql` once in the existing SAE CAS Supabase project before deploying.
+
+## Refresh previously uploaded music (v17)
+After deploying a newer website version through GitHub/Vercel, open Admin → Music playlist and use **Refresh existing songs** to re-run the latest music-catalogue research on every song already stored in Supabase. This updates only `song_fact`, `song_story`, `artist_bio`, `fact_source` and `artist_source`; it does not replace audio files, cover artwork, track numbers, enabled status or playlist order. The operation runs sequentially and reports per-track failures. No SQL migration is required for this button because it uses the existing v16 research columns. This refresh button updates song research data; it does not deploy website code. Website code still needs to be pushed to GitHub and deployed by Vercel first.
