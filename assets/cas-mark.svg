@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" role="img" aria-labelledby="title desc">
+<title id="title">CAS Collegiate Club</title><desc id="desc">Minimal geometric CAS monogram with a gold accent.</desc>
+<rect width="560" height="150" rx="10" fill="#0b1d3a"/>
+<g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+<path d="M92 36H42L22 56V94L42 114H92" stroke="#f0b33d" stroke-width="9"/>
+<path d="M118 114L151 36L184 114M130 84H172" stroke="#ffffff" stroke-width="9"/>
+<path d="M267 39H215L197 56L215 74H249L267 93L249 111H197" stroke="#f0b33d" stroke-width="9"/>
+</g>
+<path d="M305 25V125" stroke="#536985" stroke-width="2"/>
+<text x="337" y="74" fill="#ffffff" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="4">CAS</text>
+<text x="338" y="101" fill="#c1ccda" font-family="Arial,sans-serif" font-size="12" letter-spacing="2.4">COLLEGIATE CLUB</text>
+<path d="M338 116H460" stroke="#f0b33d" stroke-width="3"/>
+</svg>
