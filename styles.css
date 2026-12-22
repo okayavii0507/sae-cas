@@ -60,3 +60,10 @@
 .mp{display:none}
 .mp .rz{display:block}
 .mp.full{display:flex}
+
+/* Public music experience: artwork and now-playing details, with visitor controls limited to start/stop. */
+.music-feature{display:flex;align-items:center;gap:22px;max-width:760px;margin:22px 0 18px;padding:18px;background:#101b30;border:1px solid #ffffff18;border-left:5px solid var(--gold);box-shadow:0 12px 34px #0002;color:#fff}
+.music-feature>img{width:112px;height:112px;flex:0 0 112px;object-fit:cover;border-radius:5px;background:#17365d}
+.music-feature-copy{min-width:0}.music-feature-copy small{display:block;color:var(--gold);font:10px var(--mono);letter-spacing:1.5px;margin-bottom:8px}.music-feature-copy h3{margin:0;color:#fff;font:800 clamp(18px,3vw,25px) var(--display);overflow-wrap:anywhere}.music-feature-copy p{margin:7px 0 3px;color:#d0d9e7;font-size:14px}.music-feature-copy span{color:#9eacc0;font-size:12px}
+.music-controls{margin-top:18px}.music-stop{min-height:44px}.music-now{margin-top:12px}
+@media(max-width:560px){.music-feature{gap:14px;padding:12px}.music-feature>img{width:84px;height:84px;flex-basis:84px}.music-feature-copy p{font-size:12px}}

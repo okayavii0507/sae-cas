@@ -136,10 +136,13 @@
 <section class="section music-section" id="music">
  <div class="shell">
   <div class="section-kicker"><span>08 / CLUB SOUNDTRACK</span><span class="rule"></span></div>
-  <div class="section-heading"><h2 class="section-title">Music for the<br><em>making mindset.</em></h2><p>Listen to the club soundtrack. Choose a track, or play the full playlist.</p></div>
-  <div class="music-controls"><button class="btn btn-dark" id="musicPlayAll" type="button">▶ Play all <span>↗</span></button><button class="music-stop" id="musicStop" type="button">■ Stop music</button><label>🔊 Volume <input id="musicVolume" type="range" min="0" max="100" value="30" aria-label="Music volume"></label></div>
-  <p class="music-now" id="musicNow" aria-live="polite">Music is ready. Press Play all or choose a song.</p>
-  <div class="music-track-list" id="musicTrackList"><div class="music-empty">Loading the club soundtrack…</div></div>
+  <div class="section-heading"><h2 class="section-title">Music for the<br><em>making mindset.</em></h2><p>The SAE CAS soundtrack. Press start and enjoy the music.</p></div>
+  <div class="music-feature" aria-live="polite">
+   <img id="musicFeatureCover" src="/assets/cas-mark.svg" alt="Album cover">
+   <div class="music-feature-copy"><small>NOW PLAYING</small><h3 id="musicFeatureTitle">Music is ready</h3><p id="musicFeatureArtist">The club soundtrack</p><span id="musicFeatureAlbum"></span></div>
+  </div>
+  <div class="music-controls"><button class="btn btn-dark" id="musicPlayAll" type="button">▶ Start music <span>↗</span></button><button class="music-stop" id="musicStop" type="button">■ Stop music</button></div>
+  <p class="music-now" id="musicNow" aria-live="polite">Music is stopped. Press Start music to listen.</p>
  </div>
 </section>
 \n<section class="contact-section" id="contact"><div class="shell contact-grid"><div><div class="section-kicker"><span>07 / START A CONVERSATION</span><span class="rule"></span></div><h2 class="section-title">Have an idea?<br><em>Let's talk.</em></h2><p>For collaborations, sponsorships, mentorship, events or general enquiries, reach out to the club.</p></div><div class="contact-card"><span class="contact-label">SAE COLLEGIATE CLUB</span><h3>Centre for Advanced Studies</h3><p>Lucknow, Uttar Pradesh, India</p><a class="contact-link" href="mailto:sae.cas@example.com">sae.cas@example.com <span>↗</span></a><small>Replace this placeholder with the club's official email before launch.</small><div class="social-row"><a href="#" aria-label="Instagram">INSTAGRAM ↗</a><a href="#" aria-label="LinkedIn">LINKEDIN ↗</a></div></div></div></section>
@@ -148,19 +151,11 @@
 <footer class="footer"><div class="shell footer-top"><a class="brand brand-footer" href="#top"><img class="brand-logo" src="/assets/cas-mark.svg" alt="CAS Collegiate Club logo"><span class="brand-copy"><strong>SAE COLLEGIATE CLUB</strong><small>Centre for Advanced Studies, Lucknow</small></span></a><div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#notices">Notices</a><a href="#music">Music</a><a href="#contact">Contact</a></div><div class="footer-tools"><a class="admin-access" href="/admin.html">ADMIN ↗</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> SAE Collegiate Club, CAS. All rights reserved.</span><span>DESIGNED FOR ENGINEERS WHO BUILD.</span></div></footer>
 
 <div id="cvNow" role="status" aria-live="polite"><img alt="Album cover"><div><small>NOW PLAYING</small><b></b><span></span><span class="cv-album"></span></div></div>
-<div id="bgmBox" class="mp" aria-label="Music player">
- <img class="cover" alt="Album cover"><div class="mi"><div class="mt"></div><div class="ma"></div><div class="mn"></div></div>
- <div class="top"><button class="ex" aria-label="Expand player"></button><button class="mm" aria-label="Minimise player"></button><button class="cl" aria-label="Hide player">×</button></div>
- <div class="seek"><span class="cur">0:00</span><input class="bar" type="range" min="0" max="1000" value="0" aria-label="Song position"><span class="dur">0:00</span></div>
- <div class="vrow"><span aria-hidden="true">🔊</span><input class="vol" type="range" min="0" max="100" aria-label="Volume"></div>
- <div class="ctl"><button class="shf" aria-label="Shuffle"></button><button class="pv" aria-label="Previous song">⏮</button><button class="pp" aria-label="Play or pause">▶</button><button class="nx" aria-label="Next song">⏭</button><button class="rp" aria-label="Repeat mode"></button></div>
- <div class="list"></div>
-</div>
 <div class="settings-backdrop" id="settingsBackdrop"></div><aside class="settings-panel" id="settingsPanel" aria-label="Site settings">
  <div class="settings-head"><div><small>PERSONALISE YOUR VISIT</small><h3>Settings</h3></div><button id="settingsClose" aria-label="Close settings">×</button></div>
  <div class="setting-now-playing"><img id="settingsTrackCover" src="/assets/cas-mark.svg" alt="Current album cover"><div><small>NOW PLAYING</small><strong id="settingsTrackTitle">Nothing playing</strong><span id="settingsTrackArtist">Choose a song from Music</span><span id="settingsTrackAlbum"></span></div></div>
  <div class="setting-row"><div><b>Background music</b><p id="musicStatus">Music is stopped until you press Play.</p></div><button class="stop-music" id="stopMusic">Stop music</button></div>
- <p class="settings-note">The player can be moved, resized, minimised or expanded. Your player preferences are saved on this device.</p><div class="settings-foot">SAE CAS / DIGITAL EXPERIENCE</div></aside>
+ <p class="settings-note">You can stop the club soundtrack at any time.</p><div class="settings-foot">SAE CAS / DIGITAL EXPERIENCE</div></aside>
 <audio id="bgAudio" preload="none"></audio>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/app.js"></script><script src="/music-player.js"></script>
 <script src="/fx.js"></script><script src="/trail.js"></script></body></html>
