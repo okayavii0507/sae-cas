@@ -72,4 +72,5 @@ $('stopMusic').addEventListener('click',()=>{stopped=true;audio.pause();audio.re
 const revealTargets=document.querySelectorAll('.domain-card,.principles article,.project-mini-grid article,.notice-card,.team-note');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 
-const npClose=Object.assign(document.createElement('button'),{className:'np-close',textContent:'×'});npClose.setAttribute('aria-label','Turn music off');$('nowPlaying').append(npClose);npClose.addEventListener('click',e=>{e.stopPropagation();$('stopMusic').click()});
+const npClose=Object.assign(document.createElement('button'),{className:'np-close',textContent:'Stop Music ■'});npClose.setAttribute('aria-label','Turn music off');$('nowPlaying').append(npClose);npClose.addEventListener('click',e=>{e.stopPropagation();$('stopMusic').click()});
+const npBar=document.createElement('div');npBar.className='np-progress';npBar.innerHTML='<i></i>';$('nowPlaying').insertBefore(npBar,npClose);audio.addEventListener('timeupdate',()=>{npBar.firstChild.style.width=(audio.currentTime/audio.duration*100||0)+'%'});

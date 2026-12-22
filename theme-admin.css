@@ -1,0 +1,10 @@
+
+.admin-body{background:#0b0f17;color:#b6bfcd}.admin-sidebar{background:#090d14}
+.admin-top{border-color:#ffffff1c}.admin-top h1,.panel-head h3,.manager-row h3,.stat-card strong,.field label,.admin-panel label{color:#f4f1ea}
+.stat-card,.admin-panel,.manager-row,.editor-form,.login-card{background:#161c28;border-color:#ffffff1c;border-radius:10px}
+.login-card h1,.login-card label{color:#f4f1ea}
+.admin-nav button.active{background:#f0b33d;color:#111722}.admin-nav button.active:first-letter{color:#111722}
+.admin-primary{background:#f0b33d;color:#111722}.admin-primary span{color:#111722}
+.quick-grid button,.row-actions button,.admin-secondary{background:#222a39;border-color:#ffffff1c;color:#f4f1ea}
+input,textarea{background:#0f141e!important;color:#f4f1ea!important;border:1px solid #ffffff2a}
+.welcome-panel{background:#161c28}

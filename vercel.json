@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/(config.js|app.js|fx.js|admin.js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/admin(.html)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

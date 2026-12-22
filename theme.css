@@ -1,0 +1,22 @@
+
+body{background:#0b0f17;color:#b6bfcd}
+.topline{display:none}
+.header,.section,.ticker,.footer,.contact-section{background:#0b0f17;border-color:#ffffff14}
+.domains-section,.events-section,.team-section{background:#10151f}
+h1,h2,h3,h4,.brand-copy strong,#mainNav a,.text-link,.under-link,.contact-link{color:#f4f1ea}
+.section p,.brand-copy small,.footer p{color:#b6bfcd}
+h2 em,h1 em,.section-kicker,.eyebrow{color:#f0b33d}
+.domain-card,.notice-card,.event-item,.member-card,.principles article,.project-mini-grid article,.project-feature,.project-info,.team-note,.contact-card,.partner-side{background:#161c28;border-color:#ffffff1c;color:#e8e6e0}
+.notice-main{border-color:#f0b33d}
+.btn,.nav-cta{background:#f0b33d;color:#111722;border-radius:40px}.btn span,#mainNav .nav-cta{color:#111722}
+.hero{background:linear-gradient(90deg,#0b0f17 32%,#0b0f1766 62%,#0b0f1733),url(/assets/hero.jpg) right center/auto 100% no-repeat,#0b0f17}
+.hero-art,.hero-grid,.hero-orbit{display:none}
+.hero-inner{display:block;min-height:560px;padding-top:80px}.hero-copy{max-width:540px}
+.settings-panel{background:#161c28;color:#e8e6e0}
+.now-playing{left:auto;right:22px;bottom:auto;top:110px;flex-wrap:wrap;width:270px;padding:14px;background:#161c28ee;border:1px solid #f0b33d55;border-radius:12px;color:#f4f1ea}
+.now-playing strong{color:#f4f1ea}
+.np-progress{width:100%;height:3px;background:#ffffff22}.np-progress i{display:block;height:100%;width:0;background:#f0b33d}
+.np-close{width:100%;margin:0;background:#f0b33d;color:#111722;font-size:13px;font-weight:700;border-radius:8px}
+#fxTrail{position:fixed;inset:0;pointer-events:none;z-index:98}
+@media(max-width:750px){.now-playing{top:auto;bottom:10px;right:10px;left:10px;width:auto}.hero{background:linear-gradient(#0b0f17cc,#0b0f17ee),url(/assets/hero.jpg) center/cover}}
+h1,h2,h3,h4{color:#f4f1ea!important}h2 em,h1 em{color:#f0b33d!important}.ticker,.ticker *{color:#8c95a6!important}
