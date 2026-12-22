@@ -29,17 +29,3 @@ The admin console writes content to Supabase. The public page reads published no
 
 ## Deploy
 Deploy this folder as a separate Vercel project using the Git repository for SAE CAS. Add `config.js` to the deployed project after entering the public Supabase URL and anon key. Do not deploy secrets.
-
-
-## Admin access hardening (run once in the SAE CAS Supabase project)
-
-The admin page is a public static route, but its management interface must remain hidden unless the signed-in user passes the database-side `is_sae_cas_admin()` check. The browser now checks that function instead of reading the `admin_users` table directly. Run:
-
-```sql
-alter table public.admin_users enable row level security;
-revoke all on table public.admin_users from anon, authenticated;
-revoke all on function public.is_sae_cas_admin() from public;
-grant execute on function public.is_sae_cas_admin() to anon, authenticated;
-```
-
-Content changes and media uploads remain protected by Supabase Row Level Security policies. A public URL to `/admin.html` is not itself admin access.

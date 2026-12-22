@@ -16,7 +16,7 @@ const db=configured&&window.supabase?window.supabase.createClient(cfg.supabaseUr
 async function rows(table,order='created_at'){
  if(!db)return [];
  let q=db.from(table).select('*');
- if(order)q=q.order(order,{ascending:true});
+ if(order)q=q.order(order,{ascending:order!=='published_at',nullsFirst:false});
  const {data,error}=await q;
  if(error){console.warn('SAE CAS content feed:',table,error.message);return []}
  return data||[];
@@ -42,6 +42,8 @@ async function loadPublicContent(){
  if(s.instagram_url){const a=document.querySelector('.social-row a[aria-label="Instagram"]');if(a)a.href=s.instagram_url;}
  if(s.linkedin_url){const a=document.querySelector('.social-row a[aria-label="LinkedIn"]');if(a)a.href=s.linkedin_url;}
  if(s.club_name)setText('.brand-copy strong',s.club_name);
+ if(s.announcement){const b=document.createElement('div');b.className='fx-announce';b.textContent=s.announcement;document.getElementById('top').after(b)}
+ (s.hidden_sections||'').split(',').filter(Boolean).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;document.querySelectorAll(`a[href="#${id}"]`).forEach(a=>a.hidden=true)});
  // Domains are fully replaceable from the console.
  if(domains.length){const grid=document.querySelector('.domain-grid');grid.innerHTML=domains.map((d,i)=>`<article class="domain-card"><div class="domain-top"><span>${esc(d.eyebrow||'DOMAIN '+String(i+1).padStart(2,'0'))}</span><span>↗</span></div><div class="domain-icon">${esc(d.icon||'⌘')}</div><h3>${esc(d.title)}</h3><p>${esc(d.description)}</p><div class="domain-line"></div></article>`).join('');}
  if(notices.length){const grid=$('noticeGrid');grid.innerHTML=notices.slice(0,6).map((n,i)=>`<article class="notice-card ${i===0?'notice-main':''}"><div class="notice-meta"><span>${esc(n.category||'CLUB UPDATE')}</span><time>${esc(n.published_at||'LATEST')}</time></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><span class="notice-foot">SAE CAS / OFFICIAL BULLETIN</span></article>`).join('');}
@@ -58,12 +60,16 @@ loadPublicContent();
 let playlist=[],trackIndex=0,stopped=false,attempted=false;
 const fallbackPlaylist=Array.from({length:35},(_,i)=>({file_url:`/music/track-${String(i+1).padStart(2,'0')}.mp3`,title:`SAE CAS Soundtrack ${String(i+1).padStart(2,'0')}`,artist:'SAE CAS • Club soundtrack'}));
 function showTrack(t){$('trackTitle').textContent=t.title||'SAE CAS soundtrack';$('trackArtist').textContent=t.artist||'SAE CAS • Background audio';$('nowPlaying').classList.add('visible')}
-async function loadPlaylist(){if(db){const {data,error}=await db.from('music_tracks').select('*').eq('is_enabled',true).order('track_number',{ascending:true});if(!error&&data?.length)playlist=data.map(t=>({file_url:t.file_url,title:t.title,artist:t.artist}));}if(!playlist.length)playlist=fallbackPlaylist;}
-async function playCurrent(){if(stopped||!playlist.length)return;const t=playlist[trackIndex];audio.src=t.file_url;showTrack(t);const p=audio.play();if(p?.catch)p.catch(()=>{$('musicStatus').textContent='Your browser blocked automatic audio. Interact with the page once to allow the soundtrack, or use Stop music to keep it off.';});}
+async function loadPlaylist(){if(db){const off=await db.from('site_settings').select('value').eq('key','music_enabled').maybeSingle();if(off.data?.value==='false'){stopped=true;return}const {data,error}=await db.from('music_tracks').select('*').eq('is_enabled',true).order('track_number',{ascending:true});if(!error&&data?.length)playlist=data.map(t=>({file_url:t.file_url,title:t.title,artist:t.artist}));}if(!playlist.length)playlist=fallbackPlaylist;}
+async function playCurrent(){if(stopped||!playlist.length)return;const t=playlist[trackIndex];audio.src=t.file_url;const p=audio.play();if(p?.catch)p.catch(()=>{$('musicStatus').textContent='Your browser blocked automatic audio. Interact with the page once to allow the soundtrack, or use Stop music to keep it off.';});}
 audio.addEventListener('ended',()=>{if(stopped)return;trackIndex=(trackIndex+1)%playlist.length;playCurrent()});
-audio.addEventListener('error',()=>{if(!stopped){trackIndex=(trackIndex+1)%playlist.length;setTimeout(()=>{if(!stopped)playCurrent()},350)}});
-function attemptStart(){if(attempted||stopped)return;attempted=true;playCurrent()}
-loadPlaylist().then(()=>{window.addEventListener('pointerdown',attemptStart,{once:true,passive:true});window.addEventListener('keydown',attemptStart,{once:true});window.addEventListener('load',()=>{setTimeout(()=>{if(!attempted&&!stopped)playCurrent()},1800)});});
+let fails=0;
+audio.addEventListener('playing',()=>{fails=0;showTrack(playlist[trackIndex])});
+audio.addEventListener('error',()=>{if(!stopped&&++fails<playlist.length){trackIndex=(trackIndex+1)%playlist.length;setTimeout(()=>{if(!stopped)playCurrent()},350)}});
+function attemptStart(){if(!stopped&&audio.paused)playCurrent()}
+loadPlaylist().then(()=>{window.addEventListener('click',attemptStart);window.addEventListener('keydown',attemptStart);window.addEventListener('load',()=>{setTimeout(()=>{attemptStart()},1800)});});
 $('stopMusic').addEventListener('click',()=>{stopped=true;audio.pause();audio.removeAttribute('src');audio.load();$('stopMusic').textContent='Music stopped';$('stopMusic').disabled=true;$('musicStatus').textContent='Background music is stopped for this visit. Reload the page if you want the soundtrack to be available again.';$('nowPlaying').classList.remove('visible')});
 const revealTargets=document.querySelectorAll('.domain-card,.principles article,.project-mini-grid article,.notice-card,.team-note');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
+
+const npClose=Object.assign(document.createElement('button'),{className:'np-close',textContent:'×'});npClose.setAttribute('aria-label','Turn music off');$('nowPlaying').append(npClose);npClose.addEventListener('click',e=>{e.stopPropagation();$('stopMusic').click()});

@@ -1,0 +1,15 @@
+.fx-spark{position:fixed;width:3px;height:11px;border-radius:2px;background:#f0b33d;pointer-events:none;z-index:99}
+.fx-bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#f0b33d;transform-origin:0 0;transform:scaleX(0);z-index:90}
+.fx-card{transition:transform .2s,box-shadow .2s;background-image:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px),#f0b33d2e,transparent 70%)}
+.fx-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0b1d3a22}
+a:active,button:active,.fx-card:active{transform:scale(.97)}
+.main-nav a.fx-here,#mainNav a.fx-here{color:#f0b33d}
+.notice-card{cursor:pointer}
+.now-playing.visible{pointer-events:auto}
+.np-close{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:#69788b;min-width:36px;min-height:36px}
+.fx-announce{background:#f0b33d;color:#0b1d3a;padding:10px 18px;text-align:center;font-weight:700}
+dialog.fx-notice{border:0;border-top:5px solid #f0b33d;padding:26px;width:min(560px,90vw);color:#17263a}
+dialog.fx-notice::backdrop{background:#07152bb0}
+dialog.fx-notice p{white-space:pre-wrap;line-height:1.6;margin:14px 0 22px}
+dialog.fx-notice button{padding:10px 18px;margin-right:8px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.fx-card{transition:none}.fx-card:hover,.fx-card:active{transform:none}}

@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
- :root{--navy:#0b1d3a;--navy2:#10294e;--blue:#1c4c86;--gold:#f0b33d;--ink:#17263a;--muted:#69788b;--line:#dce3eb;--paper:#f5f7f9;--white:#fff;--sans:"DM Sans",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif;--mono:"DM Mono",monospace}
+<style> :root{--navy:#0b1d3a;--navy2:#10294e;--blue:#1c4c86;--gold:#f0b33d;--ink:#17263a;--muted:#69788b;--line:#dce3eb;--paper:#f5f7f9;--white:#fff;--sans:"DM Sans",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif;--mono:"DM Mono",monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;color:var(--ink);font:15px/1.65 var(--sans);background:#fff}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.shell{width:min(1200px,calc(100% - 56px));margin:auto}
 .topline{background:#07152b;color:#b9c8db;font:10px var(--mono);letter-spacing:1.3px}.top-inner{height:34px;display:flex;justify-content:space-between;align-items:center}.top-right{display:flex;align-items:center;gap:12px}.top-right i{width:4px;height:4px;background:var(--gold);border-radius:50%}
 .header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e8edf2}.nav-wrap{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:49px;height:49px;background:var(--navy);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:4px solid var(--gold);line-height:1}.brand-mark b{font:800 17px var(--display);letter-spacing:-1px}.brand-mark small{font:9px var(--mono);letter-spacing:2px;margin-top:4px}.brand-copy strong,.brand-copy small{display:block}.brand-copy strong{font:800 13px var(--display);letter-spacing:1px;color:var(--navy)}.brand-copy small{font-size:11px;color:#748194;margin-top:2px}nav{display:flex;align-items:center;gap:27px}nav a{font-size:12px;font-weight:700;color:#35465d;transition:.2s}nav a:hover{color:#b57a0c}.nav-cta{padding:11px 15px;background:var(--navy);color:#fff}.nav-cta span{color:var(--gold);padding-left:10px}.menu-toggle{display:none;border:1px solid var(--line);background:white;padding:8px 12px;color:var(--navy)}
@@ -32,14 +31,32 @@
 
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}.reveal.in-view{opacity:1;transform:none}
 
+.brand-logo{display:block;width:210px;height:61px;object-fit:contain;object-position:left center}.brand-footer .brand-logo{width:200px}.footer-tools{display:flex;align-items:center;gap:10px}.admin-access{font:9px var(--mono);letter-spacing:1px;color:#d9e3ee;border:1px solid #ffffff35;padding:10px 12px}.admin-access:hover{border-color:var(--gold);color:var(--gold)}@media(max-width:700px){.brand-logo{width:175px;height:54px}.brand-footer .brand-logo{width:170px}}
+
+.events-section{background:#fff}.event-list{border-top:1px solid var(--line)}.event-item{display:grid;grid-template-columns:125px 1fr 30px;gap:22px;align-items:center;padding:20px 15px;border-bottom:1px solid var(--line)}.event-date{font:10px var(--mono);letter-spacing:1px;color:#b17a13}.event-item h3{font:800 17px var(--display);color:var(--navy);margin:0 0 4px}.event-item p{font-size:12px;color:var(--muted);margin:0}.event-arrow{font-size:20px;color:#b17a13}.team-roster{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.member-card{background:#f5f7f9;border:1px solid var(--line);padding:18px}.member-card img{width:66px;height:66px;object-fit:cover;border-radius:50%;background:#dce3eb}.member-card h4{font:800 14px var(--display);margin:12px 0 2px;color:var(--navy)}.member-card p{font-size:11px;color:var(--muted);margin:0}.member-card a{font-size:10px;color:#b17a13;display:inline-block;margin-top:8px}.partner-logos{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.partner-logo{max-width:125px;max-height:50px;object-fit:contain;background:#fff;padding:8px;border:1px solid var(--line)}.partner-name{font:800 12px var(--display);color:#52657c;background:#fff;border:1px solid var(--line);padding:12px 15px}@media(max-width:700px){.event-item{grid-template-columns:75px 1fr 20px;gap:10px}.team-roster{grid-template-columns:repeat(2,1fr)}}
 </style>
-</head>
+<style>.fx-spark{position:fixed;width:3px;height:11px;border-radius:2px;background:#f0b33d;pointer-events:none;z-index:99}
+.fx-bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#f0b33d;transform-origin:0 0;transform:scaleX(0);z-index:90}
+.fx-card{transition:transform .2s,box-shadow .2s;background-image:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px),#f0b33d2e,transparent 70%)}
+.fx-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0b1d3a22}
+a:active,button:active,.fx-card:active{transform:scale(.97)}
+.main-nav a.fx-here,#mainNav a.fx-here{color:#f0b33d}
+.notice-card{cursor:pointer}
+.now-playing.visible{pointer-events:auto}
+.np-close{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:#69788b;min-width:36px;min-height:36px}
+.fx-announce{background:#f0b33d;color:#0b1d3a;padding:10px 18px;text-align:center;font-weight:700}
+dialog.fx-notice{border:0;border-top:5px solid #f0b33d;padding:26px;width:min(560px,90vw);color:#17263a}
+dialog.fx-notice::backdrop{background:#07152bb0}
+dialog.fx-notice p{white-space:pre-wrap;line-height:1.6;margin:14px 0 22px}
+dialog.fx-notice button{padding:10px 18px;margin-right:8px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.fx-card{transition:none}.fx-card:hover,.fx-card:active{transform:none}}
+</style></head>
 <body>
 <div class="topline"><div class="shell top-inner"><span>STUDENT ENGINEERING • RESEARCH • INNOVATION</span><span class="top-right">CENTRE FOR ADVANCED STUDIES <i></i> LUCKNOW, INDIA</span></div></div>
 <header class="header" id="top">
   <div class="shell nav-wrap">
     <a class="brand" href="#top" aria-label="SAE CAS home">
-      <span class="brand-mark"><b>SAE</b><small>CAS</small></span>
+      <img class="brand-logo" src="/assets/cas-mark.svg" alt="CAS Collegiate Club logo">
       <span class="brand-copy"><strong>SAE COLLEGIATE CLUB</strong><small>Centre for Advanced Studies, Lucknow</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
@@ -129,6 +146,8 @@
   </div>
 </section>
 
+<section class="section events-section" id="events"><div class="shell"><div class="section-kicker"><span>04 / WHAT'S NEXT</span><span class="rule"></span><span>EVENTS & ACTIVITIES</span></div><div class="section-heading"><h2 class="section-title">Meet. Learn.<br><em>Make things happen.</em></h2><p>Workshops, technical sessions, competitions and club gatherings.</p></div><div class="event-list" id="eventList"><article class="event-item"><span class="event-date">UPCOMING</span><div><h3>Club events will appear here.</h3><p>Check back for workshops, meetings and competitions.</p></div><span class="event-arrow">↗</span></article></div></div></section>
+
 <section class="section notice-section" id="notices">
   <div class="shell">
     <div class="section-kicker"><span>04 / CLUB BULLETIN</span><span class="rule"></span><span>UPDATES & ANNOUNCEMENTS</span></div>
@@ -156,61 +175,120 @@
 <section class="contact-section" id="contact"><div class="shell contact-grid"><div><div class="section-kicker"><span>07 / START A CONVERSATION</span><span class="rule"></span></div><h2 class="section-title">Have an idea?<br><em>Let's talk.</em></h2><p>For collaborations, sponsorships, mentorship, events or general enquiries, reach out to the club.</p></div><div class="contact-card"><span class="contact-label">SAE COLLEGIATE CLUB</span><h3>Centre for Advanced Studies</h3><p>Lucknow, Uttar Pradesh, India</p><a class="contact-link" href="mailto:sae.cas@example.com">sae.cas@example.com <span>↗</span></a><small>Replace this placeholder with the club's official email before launch.</small><div class="social-row"><a href="#" aria-label="Instagram">INSTAGRAM ↗</a><a href="#" aria-label="LinkedIn">LINKEDIN ↗</a></div></div></div></section>
 </main>
 
-<footer class="footer"><div class="shell footer-top"><a class="brand brand-footer" href="#top"><span class="brand-mark"><b>SAE</b><small>CAS</small></span><span class="brand-copy"><strong>SAE COLLEGIATE CLUB</strong><small>Centre for Advanced Studies, Lucknow</small></span></a><div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#notices">Notices</a><a href="#contact">Contact</a></div><button class="settings-trigger" id="settingsOpen" aria-label="Open settings">⚙ SETTINGS</button></div><div class="shell footer-bottom"><span>© <span id="year"></span> SAE Collegiate Club, CAS. All rights reserved.</span><span>DESIGNED FOR ENGINEERS WHO BUILD.</span></div></footer>
+<footer class="footer"><div class="shell footer-top"><a class="brand brand-footer" href="#top"><img class="brand-logo" src="/assets/cas-mark.svg" alt="CAS Collegiate Club logo"><span class="brand-copy"><strong>SAE COLLEGIATE CLUB</strong><small>Centre for Advanced Studies, Lucknow</small></span></a><div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#notices">Notices</a><a href="#contact">Contact</a></div><div class="footer-tools"><a class="admin-access" href="/admin.html">ADMIN ↗</a><button class="settings-trigger" id="settingsOpen" aria-label="Open settings">⚙ SETTINGS</button></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> SAE Collegiate Club, CAS. All rights reserved.</span><span>DESIGNED FOR ENGINEERS WHO BUILD.</span></div></footer>
 
 <div class="now-playing" id="nowPlaying" aria-live="polite"><div class="np-art"><span>SAE</span><b>CAS</b></div><div class="np-copy"><small>NOW PLAYING</small><strong id="trackTitle">Club soundtrack</strong><span id="trackArtist">SAE CAS • Background audio</span></div><div class="np-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="settings-backdrop" id="settingsBackdrop"></div><aside class="settings-panel" id="settingsPanel" aria-label="Site settings"><div class="settings-head"><div><small>PERSONALISE YOUR VISIT</small><h3>Settings</h3></div><button id="settingsClose" aria-label="Close settings">×</button></div><div class="setting-row"><div><b>Background music</b><p>Ambient soundtrack for the SAE CAS experience.</p></div><button class="stop-music" id="stopMusic">Stop music</button></div><p class="settings-note" id="musicStatus">Music may begin after your first interaction, depending on your browser's autoplay settings.</p><div class="settings-foot">SAE CAS / DIGITAL EXPERIENCE</div></aside>
 <audio id="bgAudio" preload="none"></audio>
-<script>
-const $=id=>document.getElementById(id);
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>// Copy this file to config.js and add your NEW SAE CAS Supabase project credentials.
+// Safe to expose in the browser: Supabase project URL + anon/publishable key only.
+// NEVER put a service_role/secret key in this file.
+window.SAE_CAS_CONFIG = {
+  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+  supabaseAnonKey: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+};
+</script><script>const $=id=>document.getElementById(id);
 const audio=$('bgAudio'), panel=$('settingsPanel'), backdrop=$('settingsBackdrop');
 $('year').textContent=new Date().getFullYear();
-
 const nav=$('mainNav');
 $('menuToggle').addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-
 function settings(open){panel.classList.toggle('open',open);backdrop.classList.toggle('open',open);document.body.style.overflow=open?'hidden':''}
 $('settingsOpen').addEventListener('click',()=>settings(true));
 $('settingsClose').addEventListener('click',()=>settings(false));
 backdrop.addEventListener('click',()=>settings(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')settings(false)});
-
-// Music is a fixed, non-selectable 35-track sequence. Add the club's licensed audio files
-// as /music/track-01.mp3 ... /music/track-35.mp3. There are intentionally no play/skip controls.
-const playlist=Array.from({length:35},(_,i)=>({src:`/music/track-${String(i+1).padStart(2,'0')}.mp3`,title:`SAE CAS Soundtrack ${String(i+1).padStart(2,'0')}`,artist:'SAE CAS • Club soundtrack'}));
-let trackIndex=0,stopped=false;
-function showTrack(track){$('trackTitle').textContent=track.title;$('trackArtist').textContent=track.artist;$('nowPlaying').classList.add('visible')}
-function playCurrent(){
- if(stopped||!playlist.length)return;
- const track=playlist[trackIndex];audio.src=track.src;audio.load();
- const p=audio.play();
- if(p&&p.catch)p.catch(()=>{$('musicStatus').textContent='Your browser may require a user interaction before playing audio. Interact with the page once to allow the soundtrack, or use Stop music to keep it off.';});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cfg=window.SAE_CAS_CONFIG||{};
+const configured=cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR-')&&!cfg.supabaseAnonKey.includes('YOUR_');
+const db=configured&&window.supabase?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+async function rows(table,order='created_at'){
+ if(!db)return [];
+ let q=db.from(table).select('*');
+ if(order)q=q.order(order,{ascending:order!=='published_at',nullsFirst:false});
+ const {data,error}=await q;
+ if(error){console.warn('SAE CAS content feed:',table,error.message);return []}
+ return data||[];
 }
-audio.addEventListener('play',()=>showTrack(playlist[trackIndex]));
+function setText(selector,value){const el=document.querySelector(selector);if(el&&value!==undefined&&value!==null&&value!=='')el.textContent=value}
+async function loadPublicContent(){
+ if(!db)return;
+ const [notices,events,projects,team,partners,domains,copy,settings]=await Promise.all([
+  rows('notices','published_at'),rows('events','date'),rows('projects','created_at'),
+  rows('team_members','sort_order'),rows('partners','sort_order'),rows('domains','sort_order'),
+  rows('site_content','key'),rows('site_settings','key')
+ ]);
+ const c=Object.fromEntries(copy.map(x=>[x.key,x.value]));
+ const s=Object.fromEntries(settings.map(x=>[x.key,x.value]));
+ // Website copy fields are maintained in Admin > Website content.
+ if(c.hero_title)setText('.hero h1',c.hero_title);
+ if(c.hero_subtitle)setText('.hero-lede',c.hero_subtitle);
+ if(c.about_lead)setText('.about-text .lead',c.about_lead);
+ if(c.about_body)setText('.about-text p:not(.lead)',c.about_body);
+ if(c.contact_heading)setText('.contact-card h3',c.contact_heading);
+ if(c.contact_city)setText('.contact-card p',c.contact_city);
+ if(s.contact_email){const a=document.querySelector('.contact-link');if(a){a.href='mailto:'+s.contact_email;a.childNodes[0].textContent=s.contact_email+' ';}}
+ if(s.instagram_url){const a=document.querySelector('.social-row a[aria-label="Instagram"]');if(a)a.href=s.instagram_url;}
+ if(s.linkedin_url){const a=document.querySelector('.social-row a[aria-label="LinkedIn"]');if(a)a.href=s.linkedin_url;}
+ if(s.club_name)setText('.brand-copy strong',s.club_name);
+ if(s.announcement){const b=document.createElement('div');b.className='fx-announce';b.textContent=s.announcement;document.getElementById('top').after(b)}
+ (s.hidden_sections||'').split(',').filter(Boolean).forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;document.querySelectorAll(`a[href="#${id}"]`).forEach(a=>a.hidden=true)});
+ // Domains are fully replaceable from the console.
+ if(domains.length){const grid=document.querySelector('.domain-grid');grid.innerHTML=domains.map((d,i)=>`<article class="domain-card"><div class="domain-top"><span>${esc(d.eyebrow||'DOMAIN '+String(i+1).padStart(2,'0'))}</span><span>↗</span></div><div class="domain-icon">${esc(d.icon||'⌘')}</div><h3>${esc(d.title)}</h3><p>${esc(d.description)}</p><div class="domain-line"></div></article>`).join('');}
+ if(notices.length){const grid=$('noticeGrid');grid.innerHTML=notices.slice(0,6).map((n,i)=>`<article class="notice-card ${i===0?'notice-main':''}"><div class="notice-meta"><span>${esc(n.category||'CLUB UPDATE')}</span><time>${esc(n.published_at||'LATEST')}</time></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><span class="notice-foot">SAE CAS / OFFICIAL BULLETIN</span></article>`).join('');}
+ if(events.length){$('eventList').innerHTML=events.slice(0,8).map(e=>`<article class="event-item"><span class="event-date">${esc(e.date||'UPCOMING')}<br>${esc(e.time||'')}</span><div><h3>${esc(e.title)}</h3><p>${esc(e.venue||'')} ${e.venue&&e.description?' • ':''}${esc(e.description||'')}</p>${e.registration_url?`<a class="under-link" href="${esc(e.registration_url)}" target="_blank" rel="noopener">Event details ↗</a>`:''}</div><span class="event-arrow">↗</span></article>`).join('');}
+ if(projects.length){const feature=projects[0];const mini=document.querySelector('.project-mini-grid');mini.innerHTML=projects.slice(1,4).map(p=>`<article><span>${esc(p.domain||'PROJECT')}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></article>`).join('');const info=document.querySelector('.project-info');if(info){info.querySelector('h3').textContent=feature.title;info.querySelector('p').textContent=feature.summary||'';info.querySelector('.project-tag').textContent=feature.domain||'FEATURED PROJECT';}}
+ if(team.length){const wrap=document.querySelector('.team-note');if(wrap){wrap.innerHTML=`<div><h3>Meet the team</h3><p>Club leadership and domain teams.</p></div><div class="team-roster">${team.slice(0,9).map(m=>`<article class="member-card">${m.photo_url?`<img src="${esc(m.photo_url)}" alt="${esc(m.name)}">`:''}<h4>${esc(m.name)}</h4><p>${esc(m.role)}${m.branch_year?' • '+esc(m.branch_year):''}</p>${m.linkedin_url?`<a href="${esc(m.linkedin_url)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:''}</article>`).join('')}</div>`;}}
+ if(partners.length){const side=document.querySelector('.partner-side');if(side){side.innerHTML=`<div class="partner-orbit">SAE<br><b>CAS</b></div><div class="partner-logos">${partners.map(p=>p.logo_url?`<a href="${esc(p.website_url||'#')}" target="_blank" rel="noopener"><img class="partner-logo" src="${esc(p.logo_url)}" alt="${esc(p.name)}"></a>`:`<span class="partner-name">${esc(p.name)}</span>`).join('')}</div>`;}}
+ // The public page's visible content now uses published Supabase records when present.
+ // Starter copy remains as a graceful fallback until the first records are published.
+}
+loadPublicContent();
+
+// Playlist is read from the admin console, in track_number order. Visitors can only stop it.
+let playlist=[],trackIndex=0,stopped=false,attempted=false;
+const fallbackPlaylist=Array.from({length:35},(_,i)=>({file_url:`/music/track-${String(i+1).padStart(2,'0')}.mp3`,title:`SAE CAS Soundtrack ${String(i+1).padStart(2,'0')}`,artist:'SAE CAS • Club soundtrack'}));
+function showTrack(t){$('trackTitle').textContent=t.title||'SAE CAS soundtrack';$('trackArtist').textContent=t.artist||'SAE CAS • Background audio';$('nowPlaying').classList.add('visible')}
+async function loadPlaylist(){if(db){const off=await db.from('site_settings').select('value').eq('key','music_enabled').maybeSingle();if(off.data?.value==='false'){stopped=true;return}const {data,error}=await db.from('music_tracks').select('*').eq('is_enabled',true).order('track_number',{ascending:true});if(!error&&data?.length)playlist=data.map(t=>({file_url:t.file_url,title:t.title,artist:t.artist}));}if(!playlist.length)playlist=fallbackPlaylist;}
+async function playCurrent(){if(stopped||!playlist.length)return;const t=playlist[trackIndex];audio.src=t.file_url;const p=audio.play();if(p?.catch)p.catch(()=>{$('musicStatus').textContent='Your browser blocked automatic audio. Interact with the page once to allow the soundtrack, or use Stop music to keep it off.';});}
 audio.addEventListener('ended',()=>{if(stopped)return;trackIndex=(trackIndex+1)%playlist.length;playCurrent()});
-audio.addEventListener('error',()=>{$('musicStatus').textContent='The 35-track soundtrack is ready to be added. Upload licensed files as track-01.mp3 through track-35.mp3 in the music folder to enable it.';});
-function attemptStart(){if(stopped||!audio.src||!audio.paused)return;audio.play().catch(()=>{});}
-window.addEventListener('pointerdown',attemptStart,{once:true,passive:true});
-window.addEventListener('keydown',attemptStart,{once:true});
-window.addEventListener('load',()=>{setTimeout(()=>{if(!stopped)playCurrent()},1800)});
-$('stopMusic').addEventListener('click',()=>{
- stopped=true;audio.pause();audio.removeAttribute('src');audio.load();
- $('stopMusic').textContent='Music stopped';$('stopMusic').disabled=true;
- $('musicStatus').textContent='Background music is stopped for this visit. Reload the page if you want the soundtrack to be available again.';
- $('nowPlaying').classList.remove('visible');
-});
-
-// Keep this notice area ready for a future announcements feed.
-const noticeGrid=$('noticeGrid');
-noticeGrid.setAttribute('aria-label','Club announcements and updates');
-
-// Subtle reveal on scroll.
+let fails=0;
+audio.addEventListener('playing',()=>{fails=0;showTrack(playlist[trackIndex])});
+audio.addEventListener('error',()=>{if(!stopped&&++fails<playlist.length){trackIndex=(trackIndex+1)%playlist.length;setTimeout(()=>{if(!stopped)playCurrent()},350)}});
+function attemptStart(){if(!stopped&&audio.paused)playCurrent()}
+loadPlaylist().then(()=>{window.addEventListener('click',attemptStart);window.addEventListener('keydown',attemptStart);window.addEventListener('load',()=>{setTimeout(()=>{attemptStart()},1800)});});
+$('stopMusic').addEventListener('click',()=>{stopped=true;audio.pause();audio.removeAttribute('src');audio.load();$('stopMusic').textContent='Music stopped';$('stopMusic').disabled=true;$('musicStatus').textContent='Background music is stopped for this visit. Reload the page if you want the soundtrack to be available again.';$('nowPlaying').classList.remove('visible')});
 const revealTargets=document.querySelectorAll('.domain-card,.principles article,.project-mini-grid article,.notice-card,.team-note');
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});
- revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)});
-}
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 
+const npClose=Object.assign(document.createElement('button'),{className:'np-close',textContent:'×'});npClose.setAttribute('aria-label','Turn music off');$('nowPlaying').append(npClose);npClose.addEventListener('click',e=>{e.stopPropagation();$('stopMusic').click()});
 </script>
-</body></html>
+<script>(()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cards='.domain-card,.principles article,.project-mini-grid article,.notice-card,.event-item,.member-card';
+const bar=document.body.appendChild(Object.assign(document.createElement('div'),{className:'fx-bar'}));
+const links=[...document.querySelectorAll('#mainNav a[href^="#"]')];
+addEventListener('scroll',()=>{
+ bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+ let here;links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.4)here=a});
+ links.forEach(a=>a.classList.toggle('fx-here',a===here));
+},{passive:true});
+function light(e){const c=e.target.closest(cards);if(!c)return;c.classList.add('fx-card');const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}
+addEventListener('pointermove',light,{passive:true});
+addEventListener('pointerdown',e=>{
+ light(e);if(calm)return;
+ for(let i=0;i<7;i++){const s=document.body.appendChild(Object.assign(document.createElement('i'),{className:'fx-spark'}));
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';const a=i*51+Math.random()*25;
+  s.animate([{transform:`rotate(${a}deg) translateY(0)`,opacity:1},{transform:`rotate(${a}deg) translateY(-34px) scaleY(.3)`,opacity:0}],{duration:480,easing:'ease-out'}).onfinish=()=>s.remove();}
+},{passive:true});
+const d=document.body.appendChild(document.createElement('dialog'));d.className='fx-notice';
+d.innerHTML='<h3></h3><p></p><button data-share>Share notice</button><button data-x>Close</button>';
+addEventListener('click',e=>{const n=e.target.closest('.notice-card');if(!n)return;d.querySelector('h3').textContent=n.querySelector('h3')?.textContent||'';d.querySelector('p').textContent=n.querySelector('p')?.textContent||'';d.querySelector('[data-share]').textContent='Share notice';d.showModal()});
+d.addEventListener('click',async e=>{
+ if(e.target===d||e.target.matches('[data-x]'))return d.close();
+ if(!e.target.matches('[data-share]'))return;
+ const text=d.querySelector('h3').textContent+'\n'+d.querySelector('p').textContent;
+ try{if(navigator.share)await navigator.share({text,url:location.href});else{await navigator.clipboard.writeText(text+'\n'+location.href);e.target.textContent='Copied'}}catch{}
+});
+})();
+</script></body></html>
