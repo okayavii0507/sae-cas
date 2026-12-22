@@ -55,7 +55,7 @@ create table if not exists public.site_settings (
 );
 create table if not exists public.music_tracks (
  id uuid primary key default gen_random_uuid(), track_number integer unique not null check (track_number between 1 and 35),
- title text not null, artist text, file_url text not null, is_enabled boolean not null default true,
+ title text not null, artist text, album text, cover_url text, file_url text not null, is_enabled boolean not null default true,
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 

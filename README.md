@@ -22,7 +22,7 @@ A responsive public-facing club website plus a Supabase-backed administrator con
 Open `/admin.html` and sign in with the authorised admin account. The console manages notices, events, projects, team roster, partners, domains, website copy, settings and the 35-track playlist. It also supports direct photo/logo/audio uploads into the public `sae-cas-media` Supabase Storage bucket. Only records marked Published/Visible are intended for public display.
 
 ## Music
-The 35-track playlist is sequential and visitors are not offered track selection or skip controls. They can only stop playback in Settings. Upload only music the club has permission to use. Browser autoplay restrictions may require an initial visitor interaction.
+The 35-track playlist is sequential and visitors are not offered track selection or skip controls. They can stop playback and explicitly press Play again. In Admin > Music playlist, enter each real track title, artist, album and album cover URL (or upload cover art); the audio filename is never displayed as track metadata. For an existing database, run `music-metadata-migration.sql` once. Upload only music the club has permission to use. Browser autoplay restrictions may require an initial visitor interaction.
 
 ## Important integration note
 The admin console writes content to Supabase. The public page reads published notices, events, projects, team members, partners and domains from Supabase. Hero/about/contact copy is editable under Website content; global contact/social settings are editable under Settings & links. Starter copy remains as a fallback until corresponding records are added.
