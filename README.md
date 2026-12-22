@@ -33,3 +33,10 @@ Deploy this folder as a separate Vercel project using the Git repository for SAE
 
 ### Music metadata workflow (v12)
 Upload MP3 or M4A files from Admin → Music playlist. The browser reads title, artist, album and embedded cover art directly from the audio file using the same `audio-meta.js` parser as CampusVerse. If cover art is not embedded, the uploader makes a best-effort iTunes artwork lookup. No manual title/artist/album/cover editor is provided for music tracks; the administrator can preview, reorder and remove uploaded tracks. Files without embedded tags use the filename as a title fallback, and missing artist/album fields remain blank.
+
+
+## v13 music enhancements
+- Admin can set the public website's default music volume from the Music Playlist panel.
+- On song upload, the admin browser looks up a short song/artist reference using the Wikipedia search and summary endpoints and stores the extracts and source URLs with the track. The public Now Playing card stays visible for the duration of playback and includes a Read more link to a dedicated song page.
+- Run `music-v13-migration.sql` once in the existing SAE CAS Supabase project before deploying this version.
+- Music research uses public Wikipedia pages; if no reliable match is found, the fact fields remain blank rather than inventing details.
