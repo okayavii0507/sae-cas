@@ -2,6 +2,6 @@
 // Safe to expose in the browser: Supabase project URL + anon/publishable key only.
 // NEVER put a service_role/secret key in this file.
 window.SAE_CAS_CONFIG = {
-  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+  supabaseUrl: "https://vwpoxwvqmiktuxmdvlyf.supabase.co",
+  supabaseAnonKey: "sb_publishable_yOiFNmNIAX7B5fT7vULAjA_MtS53j99"
 };
