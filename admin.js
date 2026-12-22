@@ -59,31 +59,41 @@ function closeMatch(a,b){const x=norm(a),y=norm(b);return !!x&&!!y&&(x===y||x.in
 async function wikiSummary(query){if(!query?.trim())return null;const search=await safeJson(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*&srlimit=1`);const hit=search?.query?.search?.[0];if(!hit)return null;const d=await safeJson(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`);return d?{extract:d.extract||'',url:d.content_urls?.desktop?.page||`https://en.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g,'_'))}`} :null}
 async function researchSong(title,artist,album){
  const q=[title,artist].filter(Boolean).join(' '),sources=[],facts=[];
- // MusicBrainz is a specialist, community-maintained music metadata database.
+ const addSource=(label,url)=>{if(url&&!sources.some(x=>x.label===label))sources.push({label,url})};
+ // 1) MusicBrainz: recording, artist credit and release metadata.
  const mb=await safeJson(`https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(`recording:"${title}"${artist?` AND artist:"${artist}"`:''}`)}&fmt=json&limit=5`);
  const recordings=mb?.recordings||[];const rec=recordings.find(x=>closeMatch(x.title,title)&&(!artist||(x['artist-credit']||[]).some(a=>closeMatch(a.name||a.artist?.name,artist))))||recordings.find(x=>closeMatch(x.title,title));
- if(rec){const mbUrl=`https://musicbrainz.org/recording/${rec.id}`;sources.push({label:'MusicBrainz',url:mbUrl});if(rec['first-release-date'])facts.push(`MusicBrainz lists the recording’s first release date as ${rec['first-release-date']}.`);const credited=(rec['artist-credit']||[]).map(x=>x.name||x.artist?.name).filter(Boolean).join('');if(credited)facts.push(`The recording is credited to ${credited}.`);if(rec.releases?.[0]?.title)facts.push(`A release associated with this recording is “${rec.releases[0].title}”.`)}
- // Deezer provides a second music-catalog cross-check for track, artist and album.
+ if(rec){addSource('MusicBrainz',`https://musicbrainz.org/recording/${rec.id}`);if(rec['first-release-date'])facts.push(`MusicBrainz lists the recording’s first release date as ${rec['first-release-date']}.`);const credited=(rec['artist-credit']||[]).map(x=>x.name||x.artist?.name).filter(Boolean).join('');if(credited)facts.push(`The recording is credited to ${credited}.`);if(rec.releases?.[0]?.title)facts.push(`A release associated with this recording is “${rec.releases[0].title}”.`)}
+ // 2) Deezer: independent track and album catalogue.
  const dz=await safeJson(`https://api.deezer.com/search/track?q=${encodeURIComponent(`track:"${title}"${artist?` artist:"${artist}"`:''}`)}&limit=5`);
  const tracks=dz?.data||[];const track=tracks.find(x=>closeMatch(x.title,title)&&(!artist||closeMatch(x.artist?.name,artist)))||tracks.find(x=>closeMatch(x.title,title));
- if(track){sources.push({label:'Deezer',url:track.link||`https://www.deezer.com/search/${encodeURIComponent(q)}`});if(track.artist?.name)facts.push(`Deezer’s music catalogue credits ${track.artist.name} as the artist.`);if(track.album?.title)facts.push(`Deezer lists the album as “${track.album.title}”.`);if(track.release_date)facts.push(`Deezer lists the release date as ${track.release_date}.`)}
- // Apple/iTunes catalogue is an independent commercial-music metadata cross-check.
+ if(track){addSource('Deezer',track.link||`https://www.deezer.com/search/${encodeURIComponent(q)}`);if(track.artist?.name)facts.push(`Deezer’s catalogue credits ${track.artist.name} as the artist.`);if(track.album?.title)facts.push(`Deezer lists the album as “${track.album.title}”.`);if(track.release_date)facts.push(`Deezer lists the release date as ${track.release_date}.`)}
+ // 3) Apple Music / iTunes catalogue.
  const it=await safeJson(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=8`);
  const apple=(it?.results||[]).find(x=>closeMatch(x.trackName,title)&&(!artist||closeMatch(x.artistName,artist)));
- if(apple){sources.push({label:'Apple Music / iTunes',url:apple.trackViewUrl||apple.collectionViewUrl||`https://music.apple.com/search?term=${encodeURIComponent(q)}`});if(apple.artistName)facts.push(`Apple’s music catalogue credits ${apple.artistName} as the artist.`);if(apple.collectionName)facts.push(`Apple lists the album as “${apple.collectionName}”.`);if(apple.releaseDate)facts.push(`Apple lists the release date as ${apple.releaseDate.slice(0,10)}.`)}
- // Wikipedia is supplementary background only, never the sole music verification source.
- const [songWiki,artistWiki]=await Promise.all([wikiSummary(q),wikiSummary(artist)]);
- if(songWiki?.url)sources.push({label:'Wikipedia (background)',url:songWiki.url});
- if(artistWiki?.url)sources.push({label:'Artist biography (Wikipedia)',url:artistWiki.url});
- const unique=[...new Map(sources.map(x=>[x.label,x])).values()];
- const distinctMusicSources=unique.filter(x=>['MusicBrainz','Deezer','Apple Music / iTunes'].includes(x.label)).length;
+ if(apple){addSource('Apple Music / iTunes',apple.trackViewUrl||apple.collectionViewUrl||`https://music.apple.com/search?term=${encodeURIComponent(q)}`);if(apple.artistName)facts.push(`Apple’s music catalogue credits ${apple.artistName} as the artist.`);if(apple.collectionName)facts.push(`Apple lists the album as “${apple.collectionName}”.`);if(apple.releaseDate)facts.push(`Apple lists the release date as ${apple.releaseDate.slice(0,10)}.`)}
+ // 4) TheAudioDB: additional music catalogue cross-check.
+ const adb=await safeJson(`https://www.theaudiodb.com/api/v1/json/2/searchtrack.php?s=${encodeURIComponent(artist||'')}&t=${encodeURIComponent(title)}`);
+ const adbTrack=(adb?.track||[]).find(x=>closeMatch(x.strTrack,title)&&(!artist||closeMatch(x.strArtist,artist)))||(adb?.track||[]).find(x=>closeMatch(x.strTrack,title));
+ if(adbTrack){addSource('TheAudioDB',`https://www.theaudiodb.com/track/${adbTrack.idTrack}`);if(adbTrack.strArtist)facts.push(`TheAudioDB credits ${adbTrack.strArtist} as the artist.`);if(adbTrack.strAlbum)facts.push(`TheAudioDB associates the track with the album “${adbTrack.strAlbum}”.`);if(adbTrack.intYearReleased)facts.push(`TheAudioDB lists ${adbTrack.intYearReleased} as the release year.`)}
+ // Wikipedia is the fallback when the four music catalogues do not provide enough usable matches.
+ const musicLabels=['MusicBrainz','Deezer','Apple Music / iTunes','TheAudioDB'];
+ const musicMatches=sources.filter(x=>musicLabels.includes(x.label)).length;
+ let songWiki=null,artistWiki=null;
+ if(musicMatches<4){[songWiki,artistWiki]=await Promise.all([wikiSummary(q),wikiSummary(artist)]);}
+ else if(!facts.length){[songWiki,artistWiki]=await Promise.all([wikiSummary(q),wikiSummary(artist)]);}
+ if(songWiki?.url)addSource('Wikipedia (fallback)',songWiki.url);
+ if(artistWiki?.url)addSource('Artist biography (Wikipedia fallback)',artistWiki.url);
  const storyParts=[];
  if(facts.length)storyParts.push(facts.join(' '));
- if(songWiki?.extract&&distinctMusicSources>0)storyParts.push(`Additional background: ${songWiki.extract.slice(0,1400)}`);
- const verified=distinctMusicSources>=2;
- const fact=verified?(facts[0]||`Music catalogue records for “${title}” were cross-checked against ${unique.filter(x=>['MusicBrainz','Deezer','Apple Music / iTunes'].includes(x.label)).map(x=>x.label).join(' and ')}.`):'';
- const bio=artistWiki?.extract||'';
- return {song_fact:fact.slice(0,320),song_story:verified?storyParts.join('\n\n').slice(0,5000):'We could not verify this track against at least two independent music catalogues. Song background has therefore been withheld rather than presented as fact.',artist_bio:distinctMusicSources>=1?bio.slice(0,5000):'',fact_source:unique.filter(x=>['MusicBrainz','Deezer','Apple Music / iTunes','Wikipedia (background)'].includes(x.label)).map(x=>x.url).join('|'),artist_source:[artistWiki?.url,...unique.filter(x=>['MusicBrainz','Deezer','Apple Music / iTunes'].includes(x.label)).map(x=>x.url)].filter(Boolean).join('|')};
+ if(musicMatches<4&&songWiki?.extract)storyParts.push(`Wikipedia fallback: ${songWiki.extract.slice(0,1800)}`);
+ if(!facts.length&&songWiki?.extract)storyParts.unshift(songWiki.extract.slice(0,1800));
+ const wikiArtist=artistWiki?.extract||'';
+ const musicSummary=musicMatches?`Music catalogue cross-checks found ${musicMatches} matching source(s): ${sources.filter(x=>musicLabels.includes(x.label)).map(x=>x.label).join(', ')}.`:'';
+ const fallbackSummary=!musicMatches&&songWiki?.extract?'Music catalogue matches were unavailable, so the song background below uses Wikipedia as a fallback.':'';
+ const fact=(facts[0]||songWiki?.extract?.slice(0,300)||musicSummary||'No sufficiently reliable song information was found in the available catalogues.');
+ const story=storyParts.join('\n\n')||fallbackSummary||'No reliable background information was returned by the available sources.';
+ return {song_fact:fact.slice(0,320),song_story:(musicMatches<4&&fallbackSummary?fallbackSummary+'\n\n':'')+story.slice(0,5000),artist_bio:wikiArtist.slice(0,5000),fact_source:sources.filter(x=>musicLabels.includes(x.label)||x.label==='Wikipedia (fallback)').map(x=>x.url).join('|'),artist_source:[artistWiki?.url,...sources.filter(x=>musicLabels.includes(x.label)).map(x=>x.url)].filter(Boolean).join('|')};
 }
 $('musicAdminVolume').addEventListener('input',e=>$('musicAdminVolumeLabel').textContent=e.target.value+'%');
 $('saveMusicVolume').addEventListener('click',async()=>{const value=String(Number($('musicAdminVolume').value)/100);const {error}=await db.from('site_settings').upsert({key:'music_volume',value},{onConflict:'key'});$('musicVolumeMsg').textContent=error?'Could not save: '+error.message:'Default visitor volume saved.'});
