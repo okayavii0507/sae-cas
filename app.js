@@ -56,50 +56,6 @@ async function loadPublicContent(){
 }
 loadPublicContent();
 
-// Playlist is read from the admin console in track_number order. Visitors cannot skip tracks.
-let playlist=[],trackIndex=0,stopped=false,attempted=false,playbackStarted=false;
-const fallbackPlaylist=Array.from({length:35},(_,i)=>({file_url:`/music/track-${String(i+1).padStart(2,'0')}.mp3`,title:`Track ${String(i+1).padStart(2,'0')}`,artist:'Artist information unavailable',album:'',cover_url:'/assets/cas-mark.svg'}));
-function showTrack(t){
- const title=t.title||`Track ${String(trackIndex+1).padStart(2,'0')}`;
- const artist=t.artist||'Artist information unavailable';
- const album=t.album||'';
- const cover=t.cover_url||'/assets/cas-mark.svg';
- $('trackTitle').textContent=title;$('trackArtist').textContent=artist;$('trackAlbum').textContent=album;
- $('trackCover').src=cover;$('trackCover').alt=`${album||title} album cover`;
- $('settingsTrackTitle').textContent=title;$('settingsTrackArtist').textContent=artist;$('settingsTrackAlbum').textContent=album;
- $('settingsTrackCover').src=cover;$('settingsTrackCover').alt=`${album||title} album cover`;
- $('nowPlaying').classList.add('visible');
-}
-async function loadPlaylist(){
- if(db){
-  const off=await db.from('site_settings').select('value').eq('key','music_enabled').maybeSingle();
-  if(off.data?.value==='false'){stopped=true;$('musicStatus').textContent='Background music is disabled by the club.';$('stopMusic').textContent='Music disabled';$('stopMusic').disabled=true;return}
-  const {data,error}=await db.from('music_tracks').select('*').eq('is_enabled',true).order('track_number',{ascending:true});
-  if(!error&&data?.length)playlist=data.map(t=>({file_url:t.file_url,title:t.title,artist:t.artist,album:t.album,cover_url:t.cover_url}));
- }
- if(!playlist.length)playlist=fallbackPlaylist;
-}
-async function playCurrent(){
- if(stopped||!playlist.length)return;
- const t=playlist[trackIndex];if(!t)return;
- showTrack(t);audio.src=t.file_url;
- try{await audio.play();playbackStarted=true;$('musicStatus').textContent='Playing the club soundtrack in its published order.';$('stopMusic').textContent='Stop music';$('stopMusic').classList.remove('play-again')}
- catch(e){$('musicStatus').textContent='Your browser blocked automatic audio. Press Play again to start the soundtrack.';$('stopMusic').textContent='Play again';$('stopMusic').classList.add('play-again')}
-}
-audio.addEventListener('ended',()=>{if(stopped)return;trackIndex=(trackIndex+1)%playlist.length;playCurrent()});
-audio.addEventListener('playing',()=>{attempted=true;playbackStarted=true;showTrack(playlist[trackIndex]);$('musicStatus').textContent='Playing the club soundtrack in its published order.';$('stopMusic').textContent='Stop music';$('stopMusic').classList.remove('play-again')});
-let fails=0;
-audio.addEventListener('error',()=>{if(!stopped&&++fails<playlist.length){trackIndex=(trackIndex+1)%playlist.length;setTimeout(()=>{if(!stopped)playCurrent()},350)}else if(!stopped){$('musicStatus').textContent='The audio file could not be played. Check its URL in Admin → Music playlist.'}});
-function attemptStart(){if(!stopped&&!attempted&&audio.paused)playCurrent()}
-loadPlaylist().then(()=>{
- if(stopped)return;
- window.addEventListener('click',attemptStart,{once:true});window.addEventListener('keydown',attemptStart,{once:true});
- window.addEventListener('load',()=>{setTimeout(()=>{if(!stopped)attemptStart()},1800)});
-});
-$('stopMusic').addEventListener('click',async()=>{
- if(stopped){stopped=false;fails=0;attempted=true;$('stopMusic').disabled=false;$('musicStatus').textContent='Starting the soundtrack…';await playCurrent();return;}
- stopped=true;audio.pause();audio.removeAttribute('src');audio.load();$('stopMusic').textContent='Play again';$('stopMusic').classList.add('play-again');$('musicStatus').textContent='Music is stopped. It will stay stopped until you press Play again.';$('nowPlaying').classList.remove('visible');
-});
 const revealTargets=document.querySelectorAll('.domain-card,.principles article,.project-mini-grid article,.notice-card,.team-note');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 

@@ -12,7 +12,7 @@ A responsive public-facing club website plus a Supabase-backed administrator con
 
 ## Set up the backend
 1. Create a **new, dedicated Supabase project** for SAE CAS (keep it separate from CampusVerse).
-2. In Supabase SQL Editor, run all of `supabase-schema.sql`.
+2. In Supabase SQL Editor, run all of `supabase-schema.sql`. For an existing SAE CAS project, also run `music-metadata-migration.sql` once (adds album art metadata and sortable playlist order).
 3. In Supabase Authentication, create the first admin user (email + strong password).
 4. Copy that user's UUID from Authentication > Users and run the final INSERT statement in the SQL file with that UUID.
 5. Copy `config.example.js` to `config.js`, then enter the Supabase Project URL and anon/publishable key from Project Settings > API.
