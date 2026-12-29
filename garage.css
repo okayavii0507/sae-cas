@@ -1,0 +1,9 @@
+.garage-stage{position:relative;height:clamp(320px,60vh,620px);margin-top:34px;background:#10151f;border:1px solid #ffffff1c;border-radius:14px;overflow:hidden}
+.garage-stage canvas{display:block;touch-action:pan-y;cursor:grab}
+.garage-stage p{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center}
+.garage-stage p[hidden]{display:none}
+.garage-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.garage-controls[hidden]{display:none}
+.garage-controls button{padding:9px 16px;border-radius:30px;border:1px solid #ffffff33;background:transparent;color:#e8e6e0;font-size:13px}
+.garage-controls button[aria-pressed=true]{background:#f0b33d;border-color:#f0b33d;color:#111722}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}

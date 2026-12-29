@@ -18,7 +18,7 @@ addEventListener('pointerdown',e=>{
 },{passive:true});
 const d=document.body.appendChild(document.createElement('dialog'));d.className='fx-notice';
 d.innerHTML='<h3></h3><p></p><button data-share>Share notice</button><button data-x>Close</button>';
-addEventListener('click',e=>{const n=e.target.closest('.notice-card');if(!n)return;d.querySelector('h3').textContent=n.querySelector('h3')?.textContent||'';d.querySelector('p').textContent=n.querySelector('p')?.textContent||'';d.querySelector('[data-share]').textContent='Share notice';d.showModal()});
+addEventListener('click',e=>{const n=e.target.closest('.notice-card');if(!n||e.target.closest('a,button'))return;d.querySelector('h3').textContent=n.querySelector('h3')?.textContent||'';d.querySelector('p').textContent=n.querySelector('p')?.textContent||'';d.querySelector('[data-share]').textContent='Share notice';d.showModal()});
 d.addEventListener('click',async e=>{
  if(e.target===d||e.target.matches('[data-x]'))return d.close();
  if(!e.target.matches('[data-share]'))return;

@@ -2,17 +2,17 @@ const $=id=>document.getElementById(id);
 const audio=$('bgAudio'), panel=$('settingsPanel'), backdrop=$('settingsBackdrop');
 $('year').textContent=new Date().getFullYear();
 const nav=$('mainNav');
-$('menuToggle').addEventListener('click',()=>nav.classList.toggle('open'));
+$('menuToggle').addEventListener('click',e=>e.currentTarget.setAttribute('aria-expanded',nav.classList.toggle('open')));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 function settings(open){panel.classList.toggle('open',open);backdrop.classList.toggle('open',open);document.body.style.overflow=open?'hidden':''}
 $('settingsOpen').addEventListener('click',()=>settings(true));
 $('settingsClose').addEventListener('click',()=>settings(false));
 backdrop.addEventListener('click',()=>settings(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')settings(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){settings(false);nav.classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');if(!pdfViewer.hidden)$('pdfViewerClose').click()}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cfg=window.SAE_CAS_CONFIG||{};
 const configured=cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR-')&&!cfg.supabaseAnonKey.includes('YOUR_');
-const db=configured&&window.supabase?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+const db=configured&&window.supabase?(window.sbClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey)):null;
 async function rows(table,order='created_at'){
  if(!db)return [];
  let q=db.from(table).select('*');
@@ -39,8 +39,8 @@ async function loadPublicContent(){
  if(c.contact_heading)setText('.contact-card h3',c.contact_heading);
  if(c.contact_city)setText('.contact-card p',c.contact_city);
  if(s.contact_email){const a=document.querySelector('.contact-link');if(a){a.href='mailto:'+s.contact_email;a.childNodes[0].textContent=s.contact_email+' ';}}
- if(s.instagram_url){const a=document.querySelector('.social-row a[aria-label="Instagram"]');if(a)a.href=s.instagram_url;}
- if(s.linkedin_url){const a=document.querySelector('.social-row a[aria-label="LinkedIn"]');if(a)a.href=s.linkedin_url;}
+ if(s.instagram_url){const a=document.querySelector('.social-row a[aria-label="Instagram"]');if(a){a.href=s.instagram_url;a.hidden=false}}
+ if(s.linkedin_url){const a=document.querySelector('.social-row a[aria-label="LinkedIn"]');if(a){a.href=s.linkedin_url;a.hidden=false}}
  if(s.club_name)setText('.brand-copy strong',s.club_name);
  if(s.desktop_background_url){document.documentElement.style.setProperty('--desktop-hero-image',`url('${s.desktop_background_url}')`);document.body.classList.add('has-desktop-hero-image');}
  if(s.announcement){const b=document.createElement('div');b.className='fx-announce';b.textContent=s.announcement;document.getElementById('top').after(b)}
@@ -61,5 +61,3 @@ const pdfViewer=document.createElement('div');pdfViewer.className='pdf-viewer';p
 const revealTargets=document.querySelectorAll('.domain-card,.principles article,.project-mini-grid article,.notice-card,.team-note');
 if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 
-const npClose=Object.assign(document.createElement('button'),{className:'np-close',textContent:'Stop Music ■'});npClose.setAttribute('aria-label','Turn music off');$('nowPlaying').append(npClose);npClose.addEventListener('click',e=>{e.stopPropagation();if(!stopped){stopped=true;audio.pause();audio.removeAttribute('src');audio.load();$('stopMusic').textContent='Play again';$('stopMusic').classList.add('play-again');$('musicStatus').textContent='Music is stopped. It will stay stopped until you press Play again.'}$('nowPlaying').classList.remove('visible')});
-const npBar=document.createElement('div');npBar.className='np-progress';npBar.innerHTML='<i></i>';$('nowPlaying').insertBefore(npBar,npClose);audio.addEventListener('timeupdate',()=>{npBar.firstChild.style.width=(audio.currentTime/audio.duration*100||0)+'%'});

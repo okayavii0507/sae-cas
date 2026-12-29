@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/fx.css"><link rel="stylesheet" href="/theme.css"></head>
+<link rel="stylesheet" href="/fx.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/garage.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
 <body>
 <div class="topline"><div class="shell top-inner"><span>STUDENT ENGINEERING • RESEARCH • INNOVATION</span><span class="top-right">CENTRE FOR ADVANCED STUDIES <i></i> LUCKNOW, INDIA</span></div></div>
 <header class="header" id="top">
@@ -19,9 +19,9 @@
       <img class="brand-logo" src="/assets/cas-mark.svg" alt="CAS Collegiate Club logo">
       <span class="brand-copy"><strong>SAE COLLEGIATE CLUB</strong><small>Centre for Advanced Studies, Lucknow</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button>
     <nav id="mainNav">
-      <a href="#about">About</a><a href="#domains">Domains</a><a href="#projects">Projects</a><a href="#notices">Notices</a><a href="#music">Music</a><a href="#team">Team</a><a href="#partners">Partners</a>
+      <a href="#about">About</a><a href="#domains">Domains</a><a href="#projects">Projects</a><a href="#garage">Garage</a><a href="#notices">Notices</a><a href="#music">Music</a><a href="#team">Team</a><a href="#partners">Partners</a>
       <a class="nav-cta" href="#contact">Get in touch <span>↗</span></a><button class="settings-trigger settings-trigger-top" id="settingsOpen" aria-label="Open settings">⚙ SETTINGS</button>
     </nav>
   </div>
@@ -106,11 +106,15 @@
   </div>
 </section>
 
+<section class="section garage-section" id="garage"><div class="shell"><div class="section-heading"><h2 class="section-title">The virtual<br><em>garage.</em></h2><p>Drag to turn the car. Switch effects on and off to see what each one does.</p></div>
+<div class="garage-stage" id="garageStage"><p id="garageMsg">Loading the 3D garage…</p></div>
+<div class="garage-controls" id="garageControls" hidden></div></div></section>
+
 <section class="section events-section" id="events"><div class="shell"><div class="section-kicker"><span>04 / WHAT'S NEXT</span><span class="rule"></span><span>EVENTS & ACTIVITIES</span></div><div class="section-heading"><h2 class="section-title">Meet. Learn.<br><em>Make things happen.</em></h2><p>Workshops, technical sessions, competitions and club gatherings.</p></div><div class="event-list" id="eventList"><article class="event-item"><span class="event-date">UPCOMING</span><div><h3>Club events will appear here.</h3><p>Check back for workshops, meetings and competitions.</p></div><span class="event-arrow">↗</span></article></div></div></section>
 
 <section class="section notice-section" id="notices">
   <div class="shell">
-    <div class="section-kicker"><span>04 / CLUB BULLETIN</span><span class="rule"></span><span>UPDATES & ANNOUNCEMENTS</span></div>
+    <div class="section-kicker"><span>05 / CLUB BULLETIN</span><span class="rule"></span><span>UPDATES & ANNOUNCEMENTS</span></div>
     <div class="notice-head"><div><h2 class="section-title">The latest<br><em>from the club.</em></h2><p>Official notices, upcoming activities and opportunities.</p></div><span class="notice-count">LIVE BOARD <b>●</b></span></div>
     <div class="notice-grid" id="noticeGrid">
       <article class="notice-card notice-main"><div class="notice-meta"><span>CLUB UPDATE</span><time>COMING SOON</time></div><h3>Announcements will appear here.</h3><p>Club notices, event registrations, workshop schedules and important updates will be published on this board.</p><span class="notice-foot">SAE CAS / OFFICIAL BULLETIN</span></article>
@@ -122,14 +126,14 @@
 
 <section class="section team-section" id="team">
   <div class="shell">
-    <div class="section-kicker"><span>05 / THE PEOPLE</span><span class="rule"></span><span>BUILT BY STUDENTS, WITH GUIDANCE</span></div>
+    <div class="section-kicker"><span>06 / THE PEOPLE</span><span class="rule"></span><span>BUILT BY STUDENTS, WITH GUIDANCE</span></div>
     <div class="team-grid"><div><h2 class="section-title">Good ideas need<br><em>good teams.</em></h2><p class="team-intro">A collaborative student community supported by faculty guidance and industry perspectives.</p></div><div class="team-note"><span class="team-symbol">SAE<br><b>CAS</b></span><div><h3>Meet the team</h3><p>Club leadership, faculty coordinators and domain leads will be introduced here as the official team roster is finalised.</p><a class="under-link" href="#contact">Connect with the club <span>↗</span></a></div></div></div>
     <div class="team-strip"><span>STUDENT LEADERSHIP</span><span>FACULTY GUIDANCE</span><span>DOMAIN TEAMS</span><span>INDUSTRY MENTORS</span></div>
   </div>
 </section>
 
 <section class="section partner-section" id="partners">
-  <div class="shell partner-inner"><div><div class="section-kicker"><span>06 / COLLABORATION</span><span class="rule"></span></div><h2 class="section-title">Let's build<br><em>something meaningful.</em></h2><p>We welcome conversations with industry, alumni, institutions, mentors and organisations interested in supporting student-led engineering.</p><a class="btn btn-dark" href="#contact">Partner with SAE CAS <span>↗</span></a></div><div class="partner-side"><div class="partner-orbit">SAE<br><b>CAS</b></div><span>IDEAS ARE BETTER<br>WHEN BUILT TOGETHER.</span></div></div>
+  <div class="shell partner-inner"><div><div class="section-kicker"><span>07 / COLLABORATION</span><span class="rule"></span></div><h2 class="section-title">Let's build<br><em>something meaningful.</em></h2><p>We welcome conversations with industry, alumni, institutions, mentors and organisations interested in supporting student-led engineering.</p><a class="btn btn-dark" href="#contact">Partner with SAE CAS <span>↗</span></a></div><div class="partner-side"><div class="partner-orbit">SAE<br><b>CAS</b></div><span>IDEAS ARE BETTER<br>WHEN BUILT TOGETHER.</span></div></div>
 </section>
 
 
@@ -145,7 +149,8 @@
   <p class="music-now" id="musicNow" aria-live="polite">Music is stopped. Press Start music to listen.</p>
  </div>
 </section>
-\n<section class="contact-section" id="contact"><div class="shell contact-grid"><div><div class="section-kicker"><span>07 / START A CONVERSATION</span><span class="rule"></span></div><h2 class="section-title">Have an idea?<br><em>Let's talk.</em></h2><p>For collaborations, sponsorships, mentorship, events or general enquiries, reach out to the club.</p></div><div class="contact-card"><span class="contact-label">SAE COLLEGIATE CLUB</span><h3>Centre for Advanced Studies</h3><p>Lucknow, Uttar Pradesh, India</p><a class="contact-link" href="mailto:sae.cas@example.com">sae.cas@example.com <span>↗</span></a><small>Replace this placeholder with the club's official email before launch.</small><div class="social-row"><a href="#" aria-label="Instagram">INSTAGRAM ↗</a><a href="#" aria-label="LinkedIn">LINKEDIN ↗</a></div></div></div></section>
+
+<section class="contact-section" id="contact"><div class="shell contact-grid"><div><div class="section-kicker"><span>09 / START A CONVERSATION</span><span class="rule"></span></div><h2 class="section-title">Have an idea?<br><em>Let's talk.</em></h2><p>For collaborations, sponsorships, mentorship, events or general enquiries, reach out to the club.</p></div><div class="contact-card"><span class="contact-label">SAE COLLEGIATE CLUB</span><h3>Centre for Advanced Studies</h3><p>Lucknow, Uttar Pradesh, India</p><a class="contact-link" href="#contact">Official email coming soon <span>↗</span></a><div class="social-row"><a href="#" hidden aria-label="Instagram">INSTAGRAM ↗</a><a href="#" hidden aria-label="LinkedIn">LINKEDIN ↗</a></div></div></div></section>
 </main>
 
 <footer class="footer"><div class="shell footer-top"><a class="brand brand-footer" href="#top"><img class="brand-logo" src="/assets/cas-mark.svg" alt="CAS Collegiate Club logo"><span class="brand-copy"><strong>SAE COLLEGIATE CLUB</strong><small>Centre for Advanced Studies, Lucknow</small></span></a><div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#notices">Notices</a><a href="#music">Music</a><a href="#contact">Contact</a></div><div class="footer-tools"><a class="admin-access" href="/admin.html">ADMIN ↗</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> SAE Collegiate Club, CAS. All rights reserved.</span><span>DESIGNED FOR ENGINEERS WHO BUILD.</span></div></footer>
@@ -158,4 +163,4 @@
  <p class="settings-note">You can stop the club soundtrack at any time.</p><div class="settings-foot">SAE CAS / DIGITAL EXPERIENCE</div></aside>
 <audio id="bgAudio" preload="none"></audio>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/app.js"></script><script src="/music-player.js"></script>
-<script src="/fx.js"></script><script src="/trail.js"></script></body></html>
+<script type="module" src="/garage.js"></script><script src="/fx.js"></script><script src="/trail.js"></script></body></html>
