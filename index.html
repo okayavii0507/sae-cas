@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem("sae-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b3d63">
 <meta name="description" content="SAE Collegiate Club, Centre for Advanced Studies, Lucknow — engineering, mobility, robotics, aerospace and student innovation.">
@@ -12,7 +13,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/fx.css"><link rel="stylesheet" href="/campus.css"></head>
 <body>
-<div class="topline"><div class="shell top-inner"><span>Centre for Advanced Studies, Lucknow</span><span class="a11y"><button data-z="-1" aria-label="Smaller text">A-</button><button data-z="0" aria-label="Normal text">A</button><button data-z="1" aria-label="Larger text">A+</button><button id="contrast" aria-pressed="false">High contrast</button></span></div></div>
+<div class="topline"><div class="shell top-inner"><span>Centre for Advanced Studies, Lucknow</span><span class="a11y"><button data-z="-1" aria-label="Smaller text">A-</button><button data-z="0" aria-label="Normal text">A</button><button data-z="1" aria-label="Larger text">A+</button><button id="darkMode" aria-pressed="false">Dark mode</button><button id="contrast" aria-pressed="false">High contrast</button></span></div></div>
 <header class="header" id="top">
   <div class="shell nav-wrap">
     <a class="brand" href="#top" aria-label="SAE CAS home">
@@ -22,7 +23,7 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button><div class="quick"><a href="#notices">Announcements</a><a href="#events">Events</a><a href="#contact">Join us</a></div>
     
   </div>
-<nav id="mainNav"><div class="shell menu"><a href="#top">Home</a><div class="dd"><a href="#about">About</a><div class="dd-menu"><a href="#about">Who we are</a><a href="#team">Our team</a></div></div><div class="dd"><a href="#domains">Domains</a><div class="dd-menu"><a href="#domains">Engineering domains</a></div></div><a href="#projects">Projects</a><div class="dd"><a href="#notices">News</a><div class="dd-menu"><a href="#notices">Announcements</a><a href="#events">Events</a></div></div><a href="#partners">Partners</a><a href="#music">Music</a><a href="#contact">Contact</a><button class="settings-trigger" id="settingsOpen" aria-label="Open settings">Settings</button></div></nav>
+<nav id="mainNav"><div class="shell menu"><a href="#top">Home</a><div class="dd"><a href="#about">About</a><div class="dd-menu"><a href="#about">Who we are</a><a href="#team">Our team</a><a href="#college">Our college</a></div></div><div class="dd"><a href="#domains">Domains</a><div class="dd-menu"><a href="#domains">Engineering domains</a></div></div><a href="#projects">Projects</a><div class="dd"><a href="#notices">News</a><div class="dd-menu"><a href="#notices">Announcements</a><a href="#events">Events</a></div></div><a href="#partners">Partners</a><a href="#music">Music</a><a href="#contact">Contact</a><button class="settings-trigger" id="settingsOpen" aria-label="Open settings">Settings</button></div></nav>
 </header>
 
 <main>
@@ -63,7 +64,14 @@
       <article><span class="principle-no">03</span><h3>Make it matter</h3><p>Develop thoughtful engineering with a focus on usefulness, safety and impact.</p></article>
     </div>
   </div>
-</section><div class="stats"><div class="shell"><div><b>4</b>Engineering domains</div><div><b>4</b>Project areas</div><div><b>3</b>Principles: learn, build, matter</div></div></div><section class="section domains-section" id="domains">
+</section><section class="section college-section" id="college"><div class="shell"><h2 class="section-title">Our college</h2>
+<p>The Centre for Advanced Studies (CAS) is an in-campus academic and research institution of Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow. It started functioning in July 2017 and offers postgraduate study and research in emerging interdisciplinary fields of technology.</p>
+<div class="college-grid">
+<div><h3>M.Tech programmes</h3><ul><li>Computer Science and Engineering</li><li>Mechatronics</li><li>Nanotechnology</li><li>Manufacturing Technology and Automation</li><li>Energy Science and Technology</li></ul></div>
+<div><h3>Research areas</h3><ul><li>Artificial intelligence and cyber security</li><li>Robotics, automation and IoT</li><li>3D printing</li><li>Batteries and photovoltaics</li></ul></div>
+<div><h3>Reach the college</h3><p>Sector 11, Jankipuram Vistar Yojna, Lucknow, Uttar Pradesh 226031</p><p><a href="mailto:info@cas.res.in">info@cas.res.in</a></p><p><a href="https://cas.res.in/" target="_blank" rel="noopener">Visit cas.res.in</a></p></div>
+</div></div></section>
+<div class="stats"><div class="shell"><div><b>4</b>Engineering domains</div><div><b>4</b>Project areas</div><div><b>3</b>Principles: learn, build, matter</div></div></div><section class="section domains-section" id="domains">
   <div class="shell">
     <div class="section-kicker"><span>02 / OUR INTERESTS</span><span class="rule"></span><span>INTERDISCIPLINARY BY DESIGN</span></div>
     <div class="section-heading"><h2 class="section-title">Four directions. <em>One engineering mindset.</em></h2><p>Explore the disciplines and technologies that shape our learning, projects and collaborations.</p></div>
@@ -126,4 +134,4 @@
  <p class="settings-note">You can stop the club soundtrack at any time.</p><div class="settings-foot">SAE CAS / DIGITAL EXPERIENCE</div></aside>
 <audio id="bgAudio" preload="none"></audio>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/app.js"></script><script src="/music-player.js"></script>
-<script src="/fx.js"></script><script src="/trail.js"></script><script>(()=>{let z=1;const r=document.documentElement;document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const d=+b.dataset.z;z=d?Math.min(1.3,Math.max(.9,z+d*.1)):1;r.style.zoom=z});const c=document.getElementById('contrast');c.onclick=()=>c.setAttribute('aria-pressed',r.classList.toggle('hc'))})()</script></body></html>
+<script src="/fx.js"></script><script src="/trail.js"></script><script>(()=>{let z=1;const r=document.documentElement;document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const d=+b.dataset.z;z=d?Math.min(1.3,Math.max(.9,z+d*.1)):1;r.style.zoom=z});const c=document.getElementById('contrast');c.onclick=()=>c.setAttribute('aria-pressed',r.classList.toggle('hc'))})()</script><script src="/theme-mode.js"></script></body></html>
