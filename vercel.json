@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "headers": [
-    { "source": "/(config.js|app.js|fx.js|admin.js|garage.js|music-player.js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/(config.js|app.js|fx.js|admin.js|content.js|admin-page.js|theme-mode.js|music-player.js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
     { "source": "/admin(.html)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ]
 }

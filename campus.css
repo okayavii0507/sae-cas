@@ -41,7 +41,7 @@ body{background:#fff;color:#27313d}
 .hub .event-item{display:flex;gap:16px}.hub .event-arrow{display:none}
 .footer{background:#082c48;color:#fff}.footer .brand-copy strong,.footer .brand-copy small,.footer a,.footer span{color:#fff}
 .footer .brand-logo{background:#fff;padding:3px}
-html.hc body{filter:contrast(1.4)}
+html.hc :is(.topline,.header,main,.footer){filter:contrast(1.4)}
 @media(max-width:900px){
 .header{position:relative}.quick{display:none}
 .menu-toggle{display:block;margin-left:auto}
@@ -75,3 +75,5 @@ html.dark{--bg:hsl(var(--hue,220) 35% 7%);--bg2:hsl(var(--hue,220) 30% 10%);--ca
 html:not(.dark) .contact-section :is(h2,h2 em,.contact-grid>div>p){color:var(--brand)}
 html:not(.dark) .hub .notice-card :is(h3,p,span,time){color:#27313d}
 html:not(.dark) .hub .notice-main{background:none}
+
+[hidden]{display:none!important}.custom-block p,.custom-hero p{white-space:pre-line}.custom-hero{margin-top:18px;color:#fff}.custom-hero h2,.custom-hero p{color:#fff!important}

@@ -55,7 +55,7 @@ async function loadPublicContent(){
  // The public page's visible content now uses published Supabase records when present.
  // Starter copy remains as a graceful fallback until the first records are published.
 }
-loadPublicContent();
+window.contentReady=loadPublicContent().catch(e=>console.warn(e));
 const pdfViewer=document.createElement('div');pdfViewer.className='pdf-viewer';pdfViewer.hidden=true;pdfViewer.innerHTML='<div class="pdf-viewer-panel"><div class="pdf-viewer-head"><strong id="pdfViewerTitle">Notice attachment</strong><button type="button" id="pdfViewerClose" aria-label="Close PDF">✕</button></div><iframe id="noticePdfFrame" title="Notice PDF viewer" referrerpolicy="no-referrer"></iframe></div>';document.body.append(pdfViewer);document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf-url]');if(!b)return;const url=b.dataset.pdfUrl;if(!/^https:\/\//i.test(url))return;document.getElementById('pdfViewerTitle').textContent=b.dataset.pdfTitle||'Notice attachment';document.getElementById('noticePdfFrame').src=url+'#toolbar=0&navpanes=0&scrollbar=1';pdfViewer.hidden=false;document.body.style.overflow='hidden'});document.getElementById('pdfViewerClose').addEventListener('click',()=>{pdfViewer.hidden=true;document.getElementById('noticePdfFrame').src='about:blank';document.body.style.overflow=''});pdfViewer.addEventListener('click',e=>{if(e.target===pdfViewer)document.getElementById('pdfViewerClose').click()});
 
 const revealTargets=document.querySelectorAll('.domain-card,.principles article,.project-mini-grid article,.notice-card,.team-note');
